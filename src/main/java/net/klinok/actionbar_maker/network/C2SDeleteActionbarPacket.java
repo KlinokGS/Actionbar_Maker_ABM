@@ -30,6 +30,10 @@ public class C2SDeleteActionbarPacket {
             if (sender == null) {
                 return;
             }
+            if (!sender.hasPermissions(2)) {
+                sender.sendSystemMessage(Component.translatable("actionbar_maker.command.permission_denied"));
+                return;
+            }
             try {
                 boolean deleted = AbmStorage.deleteActionbar(sender.server, packet.name);
                 if (!deleted) deleted = AbmStorage.deleteSequence(sender.server, packet.name);

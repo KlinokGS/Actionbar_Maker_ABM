@@ -35,6 +35,7 @@ public final class AbmClient {
 
     public static void init() {
         ClientFileHelper.ensureClientDirectories();
+        AbmStyleConfig.load();
         MinecraftForge.EVENT_BUS.register(ClientEvents.class);
     }
 
@@ -74,7 +75,6 @@ public final class AbmClient {
             if (!AbmOverlay.isActive()) {
                 return;
             }
-            AbmOverlay.tick();
             if (minecraft.player != null && minecraft.gui != null) {
                 // While custom ABM overlay is alive, wipe vanilla /title actionbar text.
                 minecraft.gui.setOverlayMessage(net.minecraft.network.chat.Component.empty(), false);

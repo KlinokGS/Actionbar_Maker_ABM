@@ -41,6 +41,9 @@ public class AbmManagerScreen extends AbmCompactScreen {
         prepareCompactLayout();
         int left = getPanelLeft();
         int panelWidth = getPanelWidth();
+        addRenderableWidget(Button.builder(AbmText.component("appearance.open"), button ->
+                minecraft.setScreen(new AbmAppearanceScreen(this)))
+                .bounds(abmWidth() - 104, 5, 96, 20).build());
         int rows = getRowsPerPage();
         int itemCount = showingSequences ? sequences.size() : actionbars.size();
         int start = page * rows;

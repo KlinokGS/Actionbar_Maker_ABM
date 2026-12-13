@@ -8,7 +8,6 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.klinok.actionbar_maker.data.ActionbarDefinition;
 import net.klinok.actionbar_maker.data.ActionbarSequence;
 import net.klinok.actionbar_maker.network.AbmNetwork;
-import net.klinok.actionbar_maker.network.S2COpenConfigPacket;
 import net.klinok.actionbar_maker.network.S2COpenEditorPacket;
 import net.klinok.actionbar_maker.network.S2COpenManagerPacket;
 import net.klinok.actionbar_maker.network.S2CPlayActionbarPacket;
@@ -40,9 +39,6 @@ public final class AbmCommands {
         root.then(Commands.literal("create")
                 .then(Commands.argument("name", StringArgumentType.string())
                         .executes(context -> openEditor(context.getSource(), StringArgumentType.getString(context, "name")))));
-
-        root.then(Commands.literal("config")
-                .executes(context -> openConfig(context.getSource())));
 
         root.then(Commands.literal("delete")
                 .then(Commands.argument("name", StringArgumentType.string())
@@ -204,16 +200,6 @@ public final class AbmCommands {
         return 1;
     }
 
-    private static int openConfig(CommandSourceStack source) {
-        ServerPlayer player = requirePlayer(source);
-        if (player == null) {
-            return 0;
-        }
-        AbmNetwork.sendToPlayer(player, new S2COpenConfigPacket());
-        source.sendSuccess(() -> Component.translatable("actionbar_maker.command.open_config"), false);
-        return 1;
-    }
-
     private static int deleteActionbar(CommandSourceStack source, String name) {
         try {
             boolean deleted = AbmStorage.deleteActionbar(source.getServer(), name);
@@ -248,7 +234,7 @@ public final class AbmCommands {
 
         definition.elements = AbmFormatCodes.parse(text);
         definition.head = head == null ? "" : head;
-        definition.textYOffset = Math.max(offsetY, 0);
+        definition.textYOffset = Math.max(-8, Math.min(8, offsetY));
 
         definition.normalize();
 

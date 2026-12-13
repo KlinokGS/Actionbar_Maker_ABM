@@ -14,6 +14,10 @@ public class C2SSaveSequencePacket {
     public static void handle(C2SSaveSequencePacket p,Supplier<NetworkEvent.Context> c) {
         NetworkEvent.Context ctx=c.get(); ctx.enqueueWork(() -> {
             ServerPlayer player=ctx.getSender(); if(player==null) return;
+            if (!player.hasPermissions(2)) {
+                player.sendSystemMessage(Component.translatable("actionbar_maker.command.permission_denied"));
+                return;
+            }
             try {
                 p.sequence.normalize();
                 if(p.sequence.entries.isEmpty()) throw new IllegalArgumentException("Group must contain at least one actionbar");
